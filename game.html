@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<title>Fiskbullar – debug</title>
+<style>
+  body { background: #111; color: #eee; font-family: monospace; padding: 20px; font-size: 13px; }
+  .ok  { color: #4f4; }
+  .err { color: #f44; word-break: break-all; }
+</style>
+</head>
+<body>
+<h2>Modell-test</h2>
+<div id="out">Laddar Three.js...</div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+const out = document.getElementById('out');
+out.innerHTML = '<span class="ok">Three.js OK</span><br><br>Testar GLB-filer...<br>';
+
+const files = [
+  'Meshy_AI_Leopard_spotted_fish_0529220524_texture.glb',
+  'Meshy_AI_Abba_Fiskbullar_Humme_0529220624_texture.glb',
+  'Meshy_AI_Common_Carp_0530071818_texture.glb',
+  'Meshy_AI_Shark_Illustration_0530071927_texture.glb',
+];
+
+out.innerHTML += '<b>Bas-URL:</b> ' + window.location.href + '<br><br>';
+
+const loader = new GLTFLoader();
+for (const f of files) {
+  loader.load(f,
+    () => { out.innerHTML += `<span class="ok">✅ ${f}</span><br>`; },
+    undefined,
+    (e) => { out.innerHTML += `<span class="err">❌ ${f}<br>&nbsp;&nbsp;→ ${e.message || JSON.stringify(e)}</span><br>`; }
+  );
+}
+</script>
+</body>
+</html>
